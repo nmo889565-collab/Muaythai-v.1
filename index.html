@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ศึกมวยไทย 3D</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0908">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="เกมมวยไทย 3D สำหรับมือถือ สู้กับนักมวย AI ด้วยหมัด การ์ด เตะ เข่า ศอก และถีบ เลือกชุดนักมวยได้ 3 แบบ A 3D Muay Thai boxing fighting game against an AI.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#0b0908;color:#f6efe4;font-family:Kanit,sans-serif;touch-action:none}
+canvas{display:block;position:fixed;inset:0}
+button{font-family:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.btn{touch-action:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#hud{position:fixed;left:0;right:0;top:0;padding:10px;display:flex;gap:8px;align-items:flex-start;pointer-events:none;z-index:2}
+.side{flex:1;min-width:0}.side.r{text-align:right}
+.nm{font-weight:600;font-size:13px;text-shadow:0 1px 3px #000}
+.bar{height:14px;background:#0009;border:1px solid #fff5;border-radius:3px;overflow:hidden;margin-top:2px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(#ff6a4d,#b81d0d);transition:width .15s}
+.r .bar i{margin-left:auto;background:linear-gradient(#5aa8ff,#12509e)}
+.bar.st{height:6px}.fx{margin-bottom:5px}.fx.me .nm{color:#ffd76a}.bar.st i{background:#f1c232}
+#clock{text-align:center;min-width:64px;font-weight:800;font-size:26px;line-height:1;text-shadow:0 2px 4px #000}
+#clock small{display:block;font-size:11px;font-weight:400}
+#msg{position:fixed;left:0;right:0;top:24%;text-align:center;font-weight:800;font-size:clamp(28px,9vw,64px);color:#ffd76a;text-shadow:0 3px 0 #7a1b0c,0 0 18px #000;pointer-events:none;z-index:2;opacity:0;transition:opacity .2s}
+</style>
+<div id="hud"><div class="side" id="t0"></div><div id="clock"><span id="time">60</span><small id="round">ยก 1/3</small></div><div class="side r" id="t1"></div></div>
+<div id="msg"></div>
+<style>
+.inj{font-size:11px;line-height:1.3;margin-top:3px;text-shadow:0 1px 2px #000;color:#ffb4a8}
+#veil{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,#7a0500cc 100%)}
+</style>
+<div id="veil"></div>
+
+<style>
+#pad,#acts{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3}
+#pad{left:10px;display:flex;gap:8px}
+#acts{right:10px;display:grid;grid-template-columns:repeat(3,var(--b));gap:8px;--b:clamp(58px,17vw,76px)}
+.btn{width:var(--b,60px);height:var(--b,60px);border-radius:50%;background:#1c1612cc;border:2px solid #d9a44166;font-size:13px;font-weight:600;line-height:1.15;position:relative;overflow:hidden}
+.btn:active,.btn.on{background:#d9a441;color:#1c1612;transform:scale(.94)}
+.btn.p{background:#8c2014d9}.btn.g{background:#1d4a78d9}
+.btn .cd{position:absolute;left:0;right:0;bottom:0;background:#000b;height:0;pointer-events:none}
+#pad .btn{font-size:24px}#pad #sp2{font-size:11px;border-color:#7fe0a0;background:#14432ae6}#pad #sp{font-size:11px;border-color:#ffd76a;background:#5a3a08e6}
+@media (max-width:560px) and (orientation:portrait){#pad{bottom:calc(10px + 2*clamp(58px,17vw,76px) + 24px)}}
+</style>
+<div id="pad"><button class="btn" data-hold="back" aria-label="ถอย">◀</button><button class="btn" data-hold="fwd" aria-label="เดินหน้า">▶</button><button class="btn" id="sp" data-act="special"><b></b><span class="cd"></span></button><button class="btn" id="sp2" data-act="coach"><b></b><span class="cd"></span></button></div>
+<div id="acts">
+  <button class="btn" data-act="kick">เตะ<br>ก้านคอ<span class="cd"></span></button>
+  <button class="btn" data-act="knee">เข่า<br>ลอย<span class="cd"></span></button>
+  <button class="btn" data-act="elbow">ศอก<br>ตัด<span class="cd"></span></button>
+  <button class="btn g" data-hold="block">บล็อก</button>
+  <button class="btn" data-act="teep">ถีบ<span class="cd"></span></button>
+  <button class="btn p" data-act="punch">ต่อย<span class="cd"></span></button>
+</div>
+
+<div id="menu"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="look.js"></script>
+<script src="game.js"></script>
+<script src="arena.js"></script>
+<script src="shop.js"></script>
+<script src="coach.js"></script>
+<script src="show.js"></script>
+<script src="meta.js"></script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
