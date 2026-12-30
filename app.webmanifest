@@ -1,0 +1,41 @@
+{
+ "id": "./muaythai.html",
+ "name": "มวยไทยศึกเดือด",
+ "short_name": "มวยไทยศึกเดือด",
+ "lang": "th",
+ "start_url": "./muaythai.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#0b0908",
+ "theme_color": "#0b0908",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "description": "เกมชกมวยไทย 3D",
+ "categories": [
+  "games",
+  "sports"
+ ],
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ]
+}
